@@ -162,10 +162,47 @@ const fs = require('fs');
       console.log('[patch-baileys] Silenced libsignal decrypt error logs');
   }
 
+  function patchSessionRecord() {
+      const candidates = [
+          path.join(__dirname, '..', 'node_modules', '@whiskeysockets', 'baileys', 'node_modules', 'libsignal', 'src', 'session_record.js'),
+          path.join(__dirname, '..', 'node_modules', 'libsignal', 'src', 'session_record.js'),
+      ];
+      const sessionRecordFile = candidates.find(f => fs.existsSync(f));
+      if (!sessionRecordFile) { console.log('[patch-baileys] session_record.js not found, skipping'); return; }
+
+      let code = fs.readFileSync(sessionRecordFile, 'utf-8');
+      if (code.includes('// [PATCHED] sensitive session logs disabled')) {
+          console.log('[patch-baileys] session_record.js already patched');
+          return;
+      }
+
+      const replacements = [
+          ['console.warn("Session already closed", session);', '// [PATCHED] sensitive session logs disabled'],
+          ['console.info("Closing session:", session);', '// [PATCHED] sensitive session logs disabled'],
+          ['console.info("Opening session:", session);', '// [PATCHED] sensitive session logs disabled'],
+          ['console.info("Removing old closed session:", oldestSession);', '// [PATCHED] sensitive session logs disabled'],
+      ];
+      let patched = false;
+      for (const [source, replacement] of replacements) {
+          if (code.includes(source)) {
+              code = code.replace(source, replacement);
+              patched = true;
+          }
+      }
+
+      if (patched) {
+          fs.writeFileSync(sessionRecordFile, code, 'utf-8');
+          console.log('[patch-baileys] Silenced libsignal session key dumps');
+      } else {
+          console.log('[patch-baileys] session_record.js - no matching session logs found');
+      }
+  }
+
   console.log('[patch-baileys] Applying Baileys patches...');
   patchSocket();
   patchChats();
   patchMessagesRecv();
   patchSessionCipher();
+  patchSessionRecord();
   console.log('[patch-baileys] Done.');
-  
+
