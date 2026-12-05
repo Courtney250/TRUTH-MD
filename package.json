@@ -44,6 +44,6 @@
     "ytdl-core": "^4.11.5"
   },
   "engines": {
-    "node": ">=20.x"
+    "node": "20.x"
   }
 }
