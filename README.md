@@ -28,7 +28,3 @@
 <img src="https://komarev.com/ghpvc/?username=Courtney250&color=blue" alt="Views"/>
 
 </div>
-
-## Relay access configuration
-
-The launcher now requires `TRUTH_MD_RELAY_KEY` at runtime and does not contain a fallback key. Obtain a unique installation key from the project owner and configure it as a private environment variable (or in a local `.env` file that is never committed). `VERCEL_RELAY_URL` may be set to override the relay endpoint. Do not put relay keys in source code, public deployment variables, URLs, screenshots, or logs. A key holder can download and copy the source archive, so keys control access but cannot prevent copying after download.
