@@ -9,7 +9,7 @@
   "stack": "container",
   "env": {
     "SESSION_ID": {
-      "description": "Your WhatsApp session ID (must start with TRUTH-MD:~)",
+      "description": "TRUTH-MD session string. Format: TRUTH-MD:~<base64>",
       "required": false
     }
   },
