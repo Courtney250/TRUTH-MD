@@ -22,6 +22,7 @@
   <img src="https://img.shields.io/badge/CLICK%20HERE-DC143C?style=for-the-badge&logo=heroku&logoColor=white" height="100"/>
 </a>
 <br/><strong>SESSION ID & DEPLOYMENTS</strong>
+<br/>Session ID must start with <strong>TRUTHX:~</strong> or <strong>TRUTH-MD:~</strong>
 
 <br/><br/>
 
