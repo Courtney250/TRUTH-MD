@@ -9,7 +9,7 @@
   "stack": "container",
   "env": {
     "SESSION_ID": {
-      "description": "Get your session ID at https://pair1.truthx.eu.cc (starts with TRUTHX:~)",
+      "description": "Your WhatsApp session ID (must start with TRUTH-MD:~)",
       "required": false
     }
   },
