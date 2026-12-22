@@ -1,11 +1,10 @@
 {
   "name": "truth-md",
   "version": "1.0.6",
-  "description": "TRUTH-MD Bot Relay",
+  "description": "TRUTH MD WhatsApp Bot",
   "main": "index.js",
   "scripts": {
-    "start": "node index.js",
-    "postinstall": "node scripts/patch-baileys.cjs || true"
+    "start": "node index.js"
   },
   "author": "courtney",
   "license": "ISC",
@@ -44,7 +43,7 @@
     "ytdl-core": "^4.11.5"
   },
   "engines": {
-    "node": "20.x"
+    "node": ">=22"
   },
   "type": "module"
 }
