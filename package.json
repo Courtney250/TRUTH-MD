@@ -44,7 +44,7 @@
     "ytdl-core": "^4.11.5"
   },
   "engines": {
-    "node": ">=20"
+    "node": "22.x"
   },
   "type": "module"
 }
